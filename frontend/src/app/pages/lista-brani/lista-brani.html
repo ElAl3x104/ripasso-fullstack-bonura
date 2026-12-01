@@ -1,0 +1,13 @@
+@if (loading()) {
+  <p>Caricamento…</p>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+} @else {
+  @for (b of brani(); track b.id) {
+    <div class="card">
+      <h3>{{ b.nome }}</h3>
+      <p>{{ b.durata_min | number:'1.0-2' }} min</p>
+      <a [routerLink]="['/brano', b.id]">Vedi dettaglio</a>
+    </div>
+  } @empty { <p>Nessun brano</p> }
+}
